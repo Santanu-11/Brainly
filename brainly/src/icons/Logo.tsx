@@ -1,12 +1,12 @@
 
-export function Logo () {
+export function Logo ({ className = "size-6" }: { className?: string }) {
     return <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 512.001 512.001"
     width="25" 
     height="25"
-    className="size-6"
-    stroke="currentColour"
+    className={className}
+    aria-hidden="true"
    enableBackground = 'new 0 0 512.001 512.001'
   >
     <path

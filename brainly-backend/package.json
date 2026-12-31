@@ -1,24 +1,51 @@
 {
-  "name": "week-15-webdev",
+  "name": "brainly-backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
     "build": "tsc -b",
     "start": "node dist/index.js",
-    "dev": "npm run build && npm run start"
+    "dev": "npm run build && npm run start",
+    "test": "npm run build && node --test \"dist/**/*.test.js\"",
+    "check": "npm run build && node dist/scripts/check.js",
+    "eval": "npm run build && node dist/scripts/eval.js",
+    "eval:draft": "npm run build && node dist/scripts/draft.js",
+    "eval:answers": "npm run build && node dist/scripts/evalAnswers.js",
+    "reread": "npm run build && node dist/scripts/reread.js",
+    "eval:chunks": "npm run build && node dist/scripts/evalChunks.js",
+    "eval:search": "npm run build && node dist/scripts/evalSearch.js",
+    "feedback": "npm run build && node dist/scripts/feedback.js",
+    "load": "npm run build && node dist/scripts/load.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@types/cors": "^2.8.18",
     "@types/express": "^5.0.1",
     "@types/jsonwebtoken": "^9.0.9",
+    "@types/pg": "^8.11.0",
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.0",
     "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.14.1",
-    "typescript": "^5.8.3"
+    "pg": "^8.13.0",
+    "typescript": "^5.8.3",
+    "youtube-transcript-plus": "^2.0.6",
+    "zod": "^4.0.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.0",
+    "@types/node": "^22.0.0"
   }
 }

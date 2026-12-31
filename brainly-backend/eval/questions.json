@@ -1,0 +1,128 @@
+[
+  {
+    "question": "क्लाउड क्या काम नहीं कर सकता है?",
+    "expect": "https://www.youtube.com/watch?v=hDT-B__q678"
+  },
+  {
+    "question": "विड आईक्यू और क्लाउड को कौन कनेक्ट करता है?",
+    "expect": "https://www.youtube.com/watch?v=hDT-B__q678",
+    "evidence": "एमसीपी() क्या करता है, आपके विड आईक्यू एंड क्लाउड() को कनेक्ट कर देगा"
+  },
+  {
+    "question": "गिटहब रिपो को कितने स्टार मिल चुके हैं?",
+    "expect": "https://www.youtube.com/watch?v=hDT-B__q678",
+    "evidence": "इसको ऑलरेडी 17,000 स्टार मिल चुके हैं"
+  },
+  {
+    "question": "वॉइस ओवर को कहाँ से जनरेट करना होता है?",
+    "expect": "https://www.youtube.com/watch?v=hDT-B__q678",
+    "evidence": "वॉइस ओवर Google एआई स्टूडियो से जनरेट करना है"
+  },
+  {
+    "question": "What platform does the speaker prefer to use for design inspiration and finding motion graphic styles?",
+    "expect": "https://www.youtube.com/watch?v=n50KkoucMpU",
+    "evidence": "Personally, I like using Pinterest whenever I'm looking for design inspiration"
+  },
+  {
+    "question": "Which model does the speaker select inside Google Flow after choosing the video tab?",
+    "expect": "https://www.youtube.com/watch?v=n50KkoucMpU",
+    "evidence": "Choose the OmniFlash model."
+  },
+  {
+    "question": "What tool does the speaker use to generate the voiceover from the original script?",
+    "expect": "https://www.youtube.com/watch?v=n50KkoucMpU",
+    "evidence": "For the voiceover, I'm using Eleven Labs,"
+  },
+  {
+    "question": "According to the transcript, where does confidence actually come from?",
+    "expect": "https://www.youtube.com/watch?v=n50KkoucMpU",
+    "evidence": "Confidence doesn't come before action. It comes from action."
+  },
+  {
+    "question": "ब्रेन को किसी भी थंबनेल की टू स्टेप वेरिफिकेशन करने में कितना समय लगता है?",
+    "expect": "https://www.youtube.com/watch?v=_Ydk-DVBs3Y",
+    "evidence": "हार्डली एक दो सेकंड लगते हैं।"
+  },
+  {
+    "question": "किस कोड को यूज़ करने से 90% ऑफ मिल जाएगा?",
+    "expect": "https://www.youtube.com/watch?v=_Ydk-DVBs3Y",
+    "evidence": "รि तु 90 कोड यूज़ करना है जिससे आपको 90% ऑफ मिल जाएगा"
+  },
+  {
+    "question": "Google Flow पर डेली के कितने क्रेडिट्स मिलते हैं?",
+    "expect": "https://www.youtube.com/watch?v=_Ydk-DVBs3Y",
+    "evidence": "वहां पे डेली के 50 क्रेडिट्स मिलते हैं"
+  },
+  {
+    "question": "वक्ता वीडियो रिकॉर्ड करने के लिए किस उपकरण का उपयोग कर रहा है?",
+    "expect": "https://www.youtube.com/watch?v=jxLZUMHjGjk",
+    "evidence": "ये देखो मैं फ़ोन से"
+  },
+  {
+    "question": "Wondershare Filmora में वीडियो को मिनिमल दिखाने के लिए कौन सा इफ़ेक्ट उपयोग किया जाता है?",
+    "expect": "https://www.youtube.com/watch?v=jxLZUMHjGjk"
+  },
+  {
+    "question": "शुरुआती लोगों को किस चीज़ पर ज़्यादा ओवरथिंक नहीं करना चाहिए?",
+    "expect": "https://www.youtube.com/watch?v=jxLZUMHjGjk"
+  },
+  {
+    "question": "What did Vineer state was used for testing things?",
+    "expect": "https://x.com/vineerpasam/status/2138164051754799312",
+    "evidence": "localhost? we used to test things there"
+  },
+  {
+    "question": "Which Premier League player has recorded more goal involvements than Bukayo Saka?",
+    "expect": "https://x.com/TouchlineX/status/2138359005651120563",
+    "evidence": "Marcus Rashford (4) has now produced more G/A than Bukayo Saka (3)"
+  },
+  {
+    "question": "Who is the website mentioned by Shubh intended for?",
+    "expect": "https://x.com/shubhranshu2009/status/2138224912871686616?Yg=SF29VHdZ8PTpDt-CITw&s=19",
+    "evidence": "THIS SITE IS ONLY FOR STUDENTS WHO WANT TO WORK REMOTELY"
+  },
+  {
+    "question": "Why did the parents take the film Durandar to court?",
+    "expect": "https://www.youtube.com/watch?v=xsW636AEypE",
+    "evidence": "They felt like it exploited the life of the martyed major Moh Sharma."
+  },
+  {
+    "question": "On what date does the movie Durandar open worldwide?",
+    "expect": "https://www.youtube.com/watch?v=xsW636AEypE",
+    "evidence": "this movie, which is opening December 5th worldwide."
+  },
+  {
+    "question": "What is the meaning of rambo ho according to the text?",
+    "expect": "https://www.youtube.com/watch?v=ZQI_VT-8Clg",
+    "evidence": "meaning you are my beloved"
+  },
+  {
+    "question": "What score did the production receive?",
+    "expect": "https://www.youtube.com/watch?v=1aLbGpVJn-U",
+    "evidence": "I would give the production an 8 out of 10."
+  },
+  {
+    "question": "वाजपेयी और मनमोहन सिंह की सरकारों की अक्षमता को कौन सी फिल्म उजागर करती है?",
+    "expect": "https://www.youtube.com/watch?v=7pkrPlMAc3M",
+    "evidence": "धुरंधर विदाउट इंस्टिगेटिंग एनी व्हाट सोएवर हिंदू मुस्लिम हेट ब्लेम करती है इनकंपिटेंसी को उस टाइम की सरकारों की। फिर वो चाहे वाजपेयी साहब की सरकार हो या फिर मनमोहन साहब की।"
+  },
+  {
+    "question": "किस पुलिस अधिकारी के एनकाउंटर ऑपरेशन में रहमान डकैत मारा गया था?",
+    "expect": "https://www.youtube.com/watch?v=7pkrPlMAc3M",
+    "evidence": "वो पुलिस ऑफिसर चौधरी असलम के एक एनकाउंटर ऑपरेशन में मारा गया था।"
+  },
+  {
+    "question": "लेनी रिफन स्टाल ने कौन सी प्रोपगेंडा फिल्म बनाई थी?",
+    "expect": "https://www.youtube.com/watch?v=dxFlxPoa5JM",
+    "evidence": "ट्रफ ऑफ द विल"
+  },
+  {
+    "question": "किस फिल्म में रहमान डकैत के किरदार को एक कूल स्वैगर के साथ दिखाया गया है?",
+    "expect": "https://www.youtube.com/watch?v=dxFlxPoa5JM"
+  },
+  {
+    "question": "किस वर्ष तक सभी इच्छाएं पूरी होने की बात कही गई है?",
+    "expect": "https://www.youtube.com/watch?v=9nSxt3Oi7gI",
+    "evidence": "2027 पूरे होंगे सब ख्वाहिश"
+  }
+]

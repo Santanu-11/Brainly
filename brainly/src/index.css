@@ -1,1 +1,110 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wght.css";
+
+/* Light is the default. "dark" is set on <html> by theme.ts */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f4fc;
+  --surface: #ffffff;
+  --sunken: #eae8f7;
+  --ink: #1e1942;
+  --soft: #5b5580;
+  --line: #d8d4ee;
+  --brand: #5046e4;
+  --brand-strong: #4035cf;
+  --link: #4338ca;
+  --danger: #c0264b;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #17132f;
+  --surface: #221c45;
+  --sunken: #110e25;
+  --ink: #eeecfc;
+  --soft: #aea8d6;
+  --line: #3a3268;
+  --brand: #6257f0;
+  --brand-strong: #7166f7;
+  --link: #b5afff;
+  --danger: #ff8aa3;
+}
+
+@theme inline {
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  /* Highlighter yellow and the pink of the logo are the same in both themes */
+  --color-mark: #ffe04d;
+  --color-pulse: #f77474;
+  --color-night: #1e1942;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--canvas); color: var(--ink); font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.05; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-mark); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-night); border-radius: 6px; }
+  ::selection { background: var(--color-mark); color: var(--color-night); }
+}
+
+/* Anek has a width axis: wide for headlines, normal for text */
+@utility type-display {
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The highlighter. It sweeps in from the left, like a pen. */
+@utility marker {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--color-night);
+  border-radius: 3px;
+  padding: 0.05em 0.25em;
+  box-decoration-break: clone;
+  animation: marker 700ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+@keyframes marker { from { background-size: 0% 100%; } }
+
+/* A pen reading along an item while it is being processed */
+@utility reading {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 28%;
+    background: linear-gradient(90deg, transparent, rgb(255 224 77 / 0.75));
+    border-right: 3px solid var(--color-mark);
+    animation: reading 1.8s ease-in-out infinite;
+  }
+}
+@keyframes reading { from { transform: translateX(-110%); } to { transform: translateX(380%); } }
+
+/* Theme change: the new theme opens as a circle from the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+dialog::backdrop { background: rgb(17 14 37 / 0.6); animation: fade 200ms both; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

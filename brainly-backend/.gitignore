@@ -1,4 +1,8 @@
 dist
+*.tsbuildinfo
 node_modules
 a.txt
-package-lock.json
+.env
+# Contains text from saved items
+eval/results.json
+eval/vectors.json

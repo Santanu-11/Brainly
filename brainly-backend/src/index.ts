@@ -1,176 +1,41 @@
-import express from "express";
-import { random } from "./utils";
-import jwt from "jsonwebtoken";
-import { ContentModel, UserModel, LinkModel } from "./db";
-import { JWT_PASSWORD } from "./config";
-import { userMiddleware } from "./middleware";
-//@ts-ignore
-import cors from "cors";
+import { app } from "./app";
+import { PORT } from "./config";
+import { initDb, pool } from "./db";
+import { startWorker, stopWorker } from "./indexer";
+import { log } from "./log";
 
-const app = express();
+async function main() {
+    await initDb();
+    log("info", "Connected to Postgres");
 
-app.use(express.json());
-
-app.use(cors());
-
-
-
-app.post("/api/v1/signup", async (req,res) => {
-    //zod manipulation and hash the password
-
-    const username = req.body.username;
-    const password = req.body.password;
-
-    try{await UserModel.create({
-        username: username,
-        password: password
-    })
-
-    res.json({
-        message: "User signed up"
-    })}
-    catch{
-        res.status(411).json({
-            message: "User already exists"
-        })
-    }
-})
-
-app.post("/api/v1/signin", async (req,res)=>{
-    const username = req.body.username;
-    const password = req.body.password;
-    const existingUser = await UserModel.findOne({
-        username,
-        password
-    })
-    if (existingUser) {
-        const token = jwt.sign({
-            id: existingUser._id
-        }, JWT_PASSWORD)
-
-        res.json({
-            token
-        })
-    } else {
-        res.json({
-            message: "Incorrect Credentials"
-        })
-    }
-})
-
-app.post("/api/v1/content", userMiddleware, async (req,res)=>{
-    const link = req.body.link;
-    const type = req.body.type;
-    await ContentModel.create({
-        link,
-        type,
-        title: req.body.title,
-        //@ts-ignore
-        userId: req.userId,
-        tags: []
-    })
-
-    res.json({
-        message: "content added"
-    })
-})
-
-app.get("/api/v1/content", userMiddleware, async (req,res) => {
-    //@ts-ignore
-    const userId = req.userId;
-    const content = await ContentModel.find({
-        userId: userId
-    }).populate("userId", "username")
-    res.json({
-        content
-    })
-})
-
-app.delete("/api/v1/content", userMiddleware, async (req,res) => {
-    const contentId = req.body.contentId;
-
-    await ContentModel.deleteMany({
-        contentId,
-        // @ts-ignore
-        userId: req.userId
-    })
-
-    res.json({
-        message: "Deleted"
-    })
-})
-
-app.post("/api/v1/brain/share", userMiddleware, async (req, res)=>{
-    const share = req.body.share;
-    if (share) {
-        const existingLink = await LinkModel.findOne({
-            //@ts-ignore
-            userId: req.userId
-        });
-        if (existingLink) {
-            res.json({
-                
-                hash: existingLink.hash
-                 
-            })
-            return;
+    const server = app.listen(PORT, (err?: Error) => {
+        if (err) {
+            log("error", "Could not start the server", { reason: err.message });
+            process.exit(1);
         }
-        const hash = random(10);
-        await LinkModel.create({
-            userId: req.userId,
-            hash: hash
-        })
-
-        res.json({
-            message: hash
-        })
-    } else {
-        await LinkModel.deleteOne({
-            userId: req.userId
-        });
-
-        res.json({
-            message: "Remove link"
-        })
-    }
-})
-
-app.get("/api/v1/brain/:shareLink", userMiddleware, async (req,res) =>{
-    const hash = req.params.shareLink;
-
-    const link = await LinkModel.findOne({
-        hash
+        log("info", `Server running on http://localhost:${PORT}`);
+        startWorker();
     });
 
-    if (!link) {
-        res.status(411).json({
-            message: "Sorry incorrect input"
-        })
-        return;
-    }
-    //userId
-    const content = await ContentModel.find({
-        userId: link.userId
-    })
+    // A host sends SIGTERM before replacing the server with a new version. Finish what is
+    // running first, so that nobody gets an error during a deploy.
+    let stopping = false;
+    const stop = () => {
+        if (stopping) return;
+        stopping = true;
+        log("info", "Stopping");
+        setTimeout(() => process.exit(1), 25_000).unref();
+        server.close(async () => {
+            await stopWorker();
+            await pool.end().catch(() => {});
+            process.exit(0);
+        });
+    };
+    process.on("SIGTERM", stop);
+    process.on("SIGINT", stop);
+}
 
-    console.log(link);
-    const user = await UserModel.findOne({
-        _id: link.userId
-    })
-    
-    if (!user) {
-        res.status(411).json({
-            message: "user not found, error should ideally not happen"
-        })
-        return;
-    }
-
-    res.json({
-        username: user.username,
-        content: content
-    })
-})
-
-app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+main().catch((err) => {
+    log("error", "Could not connect to the database", { reason: err.message || err.code || err });
+    process.exit(1);
 });

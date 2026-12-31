@@ -2,10 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <title>Second Brain: ask the videos and tweets you saved</title>
+    <meta name="description" content="Save YouTube videos and tweets, then ask questions. The answer opens the video at the exact minute." />
+    <meta name="theme-color" content="#5046e4" />
+    <script>
+      // Before the first paint, so that a dark page never flashes white. Same rule as theme.ts.
+      try {
+        const saved = localStorage.getItem("theme");
+        const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
