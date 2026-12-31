@@ -36,7 +36,7 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.13.0",
-    "typescript": "^5.8.3",
+    "typescript": "^7.1.2",
     "youtube-transcript-plus": "^2.0.6",
     "zod": "^4.0.0"
   },
